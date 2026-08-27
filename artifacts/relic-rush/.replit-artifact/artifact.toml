@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Relic Rush"
+version = "1.0.0"
+id = "artifacts/relic-rush"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 22749
+
+[services.development]
+run = "pnpm --filter @workspace/relic-rush run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/relic-rush", "run", "build" ]
+publicDir = "artifacts/relic-rush/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "22749"
+BASE_PATH = "/"

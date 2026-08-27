@@ -1,0 +1,14 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.vanguardengine.relicrush",
+      "sha256_cert_fingerprints": [
+        "0F:F3:18:06:B5:46:51:F8:CD:92:4A:65:DF:D6:5C:15:2C:25:65:14:0D:4D:79:69:AD:F6:E4:E1:36:27:E9:15",
+        "08:68:AC:F8:74:A4:CF:3A:BF:25:B6:28:D0:E8:A0:AF:C7:4B:2F:45:00:9A:DA:68:1D:0B:56:E8:49:C3:05:76",
+        "7C:AC:DF:E3:2D:CC:D9:87:41:63:62:EC:24:0D:7E:87:2E:F6:3C:06:3D:ED:C7:2E:8E:85:F7:03:29:C3:AF:08"
+      ]
+    }
+  }
+]

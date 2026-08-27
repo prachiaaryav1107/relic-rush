@@ -1,0 +1,88 @@
+@layer theme, base, clerk, components, utilities;
+@import "tailwindcss";
+
+/* Pseudo-state polish for Clerk inputs (placeholders need explicit color
+ * on our dark surface or they fade into nothing). */
+.cl-formFieldInput::placeholder {
+  color: rgba(206, 230, 255, 0.5);
+  opacity: 1;
+}
+
+/* Game-specific base reset */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, #root {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+}
+
+/* Paint the rich background DIRECTLY on body — not via a ::before
+ * pseudo at z-index -1, because body's own background fill would
+ * sit on top of it and make the gradients invisible. Defaults to
+ * the dark theme; the [data-theme="light"] rule below overrides. */
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 60% 50% at 18% 12%, rgba(214, 152, 70, 0.22), transparent 65%),
+    radial-gradient(ellipse 70% 60% at 82% 88%, rgba(80, 130, 170, 0.18), transparent 70%),
+    radial-gradient(ellipse 90% 70% at 50% 45%, rgba(180, 110, 50, 0.10), transparent 75%),
+    linear-gradient(180deg, #2a1810 0%, #1a0e08 55%, #0e0604 100%);
+  background-attachment: fixed;
+}
+
+/* ── Theme tokens ─────────────────────────────────────────────────
+ * The menu / HUD chrome reads from a small palette of CSS custom
+ * properties. Most in-game UI is still inline-styled with hard-coded
+ * colors (it lives over the 3D scene where contrast must stay tight),
+ * so light mode focuses on the global app background and any element
+ * that opts in via `var(--rr-...)`. The 3D scene itself is unaffected
+ * — biomes / sky have their own art direction.
+ */
+:root,
+:root[data-theme="dark"] {
+  --rr-app-bg: #1a0e08;
+  --rr-surface: rgba(0, 0, 0, 0.55);
+  --rr-surface-strong: rgba(0, 0, 0, 0.75);
+  --rr-text: #f0e6d2;
+  --rr-text-muted: #9ec0c8;
+  --rr-border: rgba(212, 169, 106, 0.35);
+  --rr-accent: #ffd700;
+}
+
+:root[data-theme="light"] {
+  --rr-app-bg: #f4ead8;
+  --rr-surface: rgba(255, 250, 240, 0.85);
+  --rr-surface-strong: rgba(255, 250, 240, 0.95);
+  --rr-text: #2a1d10;
+  --rr-text-muted: #5a4a3a;
+  --rr-border: rgba(140, 95, 30, 0.45);
+  --rr-accent: #b8860b;
+}
+
+/* Light-mode overrides for the title-screen chrome. The TitleScreen
+ * uses heavy inline styles (#fff, rgba(0,0,0,...), #ffd700 accents),
+ * so we tint those at the document level via a parented selector
+ * scoped to the body. The 3D <Canvas> sits in its own stacking
+ * context and ignores these. We deliberately keep the gold/amber
+ * accent palette so the temple-loot vibe survives the swap. */
+:root[data-theme="light"] body {
+  /* Parchment / aged-map wash. Same direct-on-body approach as the
+   * dark theme so it actually paints (a ::before at z:-1 would be
+   * hidden behind body's own background fill). Warm sun upper-left,
+   * cool sky tint upper-right, sand vignette along the bottom. */
+  color: var(--rr-text);
+  background:
+    radial-gradient(ellipse 55% 45% at 22% 18%, rgba(255, 215, 140, 0.55), transparent 65%),
+    radial-gradient(ellipse 50% 40% at 80% 22%, rgba(190, 215, 230, 0.40), transparent 70%),
+    radial-gradient(ellipse 90% 70% at 50% 110%, rgba(170, 130, 70, 0.25), transparent 60%),
+    linear-gradient(180deg, #f8efd9 0%, #ecdcb6 60%, #d8c190 100%);
+  background-attachment: fixed;
+}
